@@ -24,6 +24,9 @@
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-script: "Great Vibes", cursive;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  /* 3D Door Opening Speed (change this single value!) */
+  --open-duration: 3.5s;
 }
 
 *,
@@ -110,7 +113,10 @@ body {
   justify-content: stretch;
   padding: 0;
   background: rgba(252, 232, 240, 0.72);
-  transition: background-color 0.8s ease 0.4s, opacity 0.55s ease 0.85s, visibility 0.55s ease 0.85s;
+  transition:
+    background-color calc(var(--open-duration) * 0.65) ease calc(var(--open-duration) * 0.3),
+    opacity calc(var(--open-duration) * 0.4) ease calc(var(--open-duration) * 0.7),
+    visibility calc(var(--open-duration) * 0.4) ease calc(var(--open-duration) * 0.7);
 }
 
 .gatefold-overlay.is-open {
@@ -127,7 +133,7 @@ body {
   height: 100dvh;
   perspective: 2200px;
   display: flex;
-  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform var(--open-duration) cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .gatefold-overlay.is-open .gatefold-stage {
@@ -144,7 +150,9 @@ body {
   border: 2px solid var(--gold-light);
   box-shadow: 0 22px 55px rgba(89, 24, 45, 0.22);
   transform-style: preserve-3d;
-  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease 0.7s;
+  transition:
+    transform var(--open-duration) cubic-bezier(0.22, 1, 0.36, 1),
+    opacity calc(var(--open-duration) * 0.36) ease calc(var(--open-duration) * 0.64);
   overflow: hidden;
 }
 
@@ -300,8 +308,8 @@ body {
   transform: scale(0.95);
   opacity: 0.35;
   transition:
-    transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.15s,
-    opacity 0.9s ease 0.15s;
+    transform var(--open-duration) cubic-bezier(0.22, 1, 0.36, 1) calc(var(--open-duration) * 0.14),
+    opacity calc(var(--open-duration) * 0.7) ease calc(var(--open-duration) * 0.14);
 }
 
 body.invitation-opened .site-main {
@@ -373,8 +381,13 @@ body.invitation-opened .site-main {
 }
 
 @keyframes gentle-breathe {
-  from { transform: scale(1); }
-  to { transform: scale(1.045); }
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.045);
+  }
 }
 
 .ganesha-emblem {
@@ -386,8 +399,13 @@ body.invitation-opened .site-main {
 }
 
 @keyframes float-soft {
-  from { transform: translateY(0); }
-  to { transform: translateY(-5px); }
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-5px);
+  }
 }
 
 .ganesha-emblem.small {
@@ -481,8 +499,15 @@ body.invitation-opened .site-main {
 }
 
 @keyframes bounce-cue {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(5px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(5px);
+  }
 }
 
 .scroll-cue:hover {
