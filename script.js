@@ -68,10 +68,7 @@ function initReveal() {
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
+        entry.target.classList.toggle("visible", entry.isIntersecting);
       });
     },
     { threshold: 0.12 }
@@ -223,9 +220,10 @@ function initMusicPlayer() {
 
   if (openSealBtn && gatefoldOverlay) {
     openSealBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "instant" });
       gatefoldOverlay.classList.add("is-open");
       document.body.classList.add("invitation-opened");
-      document.querySelectorAll(".reveal").forEach((el) => el.classList.add("visible"));
+      document.querySelectorAll(".hero-section .reveal").forEach((el) => el.classList.add("visible"));
       spawnBurstPetals();
       playSection();
     });
@@ -243,7 +241,12 @@ function initMusicPlayer() {
 /* --------------------------------------------------------------------------
    Initialize
    -------------------------------------------------------------------------- */
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  window.scrollTo(0, 0);
   initPetals();
   initReveal();
   initCountdown();
