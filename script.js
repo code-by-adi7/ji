@@ -220,6 +220,15 @@ function initMusicPlayer() {
 
   if (openSealBtn && gatefoldOverlay) {
     openSealBtn.addEventListener("click", () => {
+      const rootEl = document.documentElement;
+      const reqFullscreen =
+        rootEl.requestFullscreen ||
+        rootEl.webkitRequestFullscreen ||
+        rootEl.msRequestFullscreen;
+      if (reqFullscreen && !document.fullscreenElement) {
+        Promise.resolve(reqFullscreen.call(rootEl)).catch(() => {});
+      }
+
       window.scrollTo({ top: 0, behavior: "instant" });
       gatefoldOverlay.classList.add("is-open");
       document.body.classList.add("invitation-opened");
